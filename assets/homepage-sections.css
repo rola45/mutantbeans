@@ -12,3 +12,39 @@
     translate: none !important;
   }
 }
+
+.latest-release-jump,
+.latest-release {
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--acid);
+  background: #111b12;
+}
+.latest-release-jump {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin-block: 12px;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+.latest-release-jump:hover { border-color: var(--acid); }
+.latest-release-jump .eyebrow,
+.latest-release .eyebrow { color: var(--acid); }
+.latest-release {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+  padding: clamp(16px, 3vw, 24px);
+  scroll-margin-top: 6rem;
+}
+.latest-release .eyebrow { margin: 0 0 6px; }
+.latest-release h3 { margin: 0; font: 800 clamp(28px, 5vw, 46px)/1 var(--display); overflow-wrap: anywhere; }
+.latest-release-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.latest-release-links .button { display: inline-flex; align-items: center; min-height: 44px; }
