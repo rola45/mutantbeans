@@ -126,8 +126,8 @@
     {
       "id": "tour-title",
       "type": "text",
-      "es": "Noviembre radioactivo",
-      "en": "November on tour",
+      "es": "Diciembre radioactivo",
+      "en": "December on tour",
       "enabled": true
     },
     {
@@ -1050,45 +1050,57 @@
   "showsEnabled": true,
   "shows": [
     {
-      "date": "2026-11-05",
-      "venue": "Casa Verde",
-      "city": "Ensenada, BC",
+      "date": "2026-12-04",
+      "venue": "Marko Disko",
+      "city": "Tijuana, BC",
       "ticketUrl": ""
     },
     {
-      "date": "2026-11-13",
-      "venue": "La Santa",
-      "city": "Santa Ana, CA",
-      "ticketUrl": ""
-    },
-    {
-      "date": "2026-11-14",
-      "venue": "Brick by Bricks",
-      "city": "Maywood, CA",
-      "ticketUrl": ""
-    },
-    {
-      "date": "2026-11-15",
-      "venue": "Festival Rock Sinaloa",
-      "city": "Culiacán",
-      "ticketUrl": ""
-    },
-    {
-      "date": "2026-11-20",
-      "venue": "Abel's Bar",
-      "city": "Ensenada, BC",
-      "ticketUrl": ""
-    },
-    {
-      "date": "2026-11-21",
-      "venue": "Mandala",
+      "date": "2026-12-05",
+      "venue": "Foro Dragón",
       "city": "Mexicali, BC",
       "ticketUrl": ""
     },
     {
-      "date": "2026-11-28",
-      "venue": "Abel's Bar",
-      "city": "Ensenada, BC",
+      "date": "2026-12-06",
+      "venue": "Barrio Chino",
+      "city": "Mexicali, BC",
+      "ticketUrl": ""
+    },
+    {
+      "date": "2026-12-11",
+      "venue": "Reino Alfa Taberna",
+      "city": "San Luis Rio Colorado, SON",
+      "ticketUrl": ""
+    },
+    {
+      "date": "2026-12-12",
+      "venue": "MXL i Basuras Beer Club",
+      "city": "Mexicali, BC",
+      "ticketUrl": ""
+    },
+    {
+      "date": "2026-12-17",
+      "venue": "Gerónimo Bar",
+      "city": "Hermosillo, SON",
+      "ticketUrl": ""
+    },
+    {
+      "date": "2026-12-18",
+      "venue": "Chamuco Cantina",
+      "city": "Obregón, SON",
+      "ticketUrl": ""
+    },
+    {
+      "date": "2026-12-19",
+      "venue": "TAP MX",
+      "city": "Hermosillo, SON",
+      "ticketUrl": ""
+    },
+    {
+      "date": "2026-12-20",
+      "venue": "La Zurda Beer Co.",
+      "city": "San Carlos,SON",
       "ticketUrl": ""
     }
   ]
