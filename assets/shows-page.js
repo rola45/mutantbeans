@@ -54,10 +54,15 @@
         const city = document.createElement('span'); city.textContent = show.city;
         info.append(venue, city);
         const actions = document.createElement('div'); actions.className = 'mb-event-actions';
-        const map = document.createElement('a'); map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${show.venue}, ${show.city}`)}`; map.target = '_blank'; map.rel = 'noopener noreferrer'; map.textContent = spanish ? 'Mapa ↗' : 'Map ↗'; map.setAttribute('aria-label', `${spanish ? 'Abrir mapa de' : 'Open map for'} ${show.venue}, ${show.city}`);
+        const map = document.createElement('a'); map.href = tools.mapLink(show); map.target = '_blank'; map.rel = 'noopener noreferrer'; map.textContent = spanish ? 'Mapa ↗' : 'Map ↗'; map.setAttribute('aria-label', `${spanish ? 'Abrir mapa de' : 'Open map for'} ${show.venue}, ${show.city}`);
         const contact = document.createElement('a'); contact.href = 'https://www.instagram.com/mutantbeans/'; contact.target = '_blank'; contact.rel = 'noopener noreferrer'; contact.textContent = spanish ? 'Contacto ↗' : 'Contact ↗';
         const share = makeButton(spanish ? 'Compartir' : 'Share', () => tools.share(show, { language, status }), `${spanish ? 'Compartir fecha de' : 'Share'} ${show.venue} · ${showDate(show.date)}`);
         const calendar = makeButton(spanish ? 'Calendario' : 'Calendar', () => tools.downloadCalendar(show, { language, status }), `${spanish ? 'Agregar' : 'Add'} ${show.venue} ${spanish ? 'al calendario' : 'to calendar'}`);
+        const bookingUrl = tools.publicLink(show.bookingUrl);
+        if (bookingUrl) {
+          const booking = document.createElement('a'); booking.href = bookingUrl; booking.target = '_blank'; booking.rel = 'noopener noreferrer'; booking.textContent = spanish ? 'Reserva ↗' : 'Booking ↗';
+          booking.setAttribute('aria-label', `${spanish ? 'Reservar en' : 'Book at'} ${show.venue} · ${showDate(show.date)}`); actions.append(booking);
+        }
         const ticketUrl = ticketLink(show.ticketUrl);
         if (ticketUrl) {
           const tickets = document.createElement('a'); tickets.href = ticketUrl; tickets.target = '_blank'; tickets.rel = 'noopener noreferrer'; tickets.textContent = spanish ? 'Boletos ↗' : 'Tickets ↗';

@@ -80,7 +80,7 @@ window.mutantContentReady = (async () => {
           const city = document.createElement('span'); city.textContent = show.city;
           const actions = document.createElement('div'); actions.className = 'tour-actions';
           const map = document.createElement('a'); map.className = 'tour-map';
-          map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(show.venue + ', ' + show.city);
+          map.href = window.MutantShowTools.mapLink(show);
           map.textContent = 'Mapa ↗'; map.target = '_blank'; map.rel = 'noopener noreferrer';
           const contact = document.createElement('a'); contact.className = 'tour-contact-link';
           contact.href = 'https://www.instagram.com/mutantbeans/'; contact.textContent = 'Contactar ↗'; contact.target = '_blank'; contact.rel = 'noopener noreferrer';
@@ -91,7 +91,15 @@ window.mutantContentReady = (async () => {
             contact.textContent = document.documentElement.lang === 'en' ? contactLabel.en : contactLabel.es;
             contact.href = contactLabel.value;
           }
-          actions.append(map, contact); article.append(time, venue, city, actions); container.append(article);
+          actions.append(map, contact);
+          for (const [key, es, en] of [['bookingUrl', 'Reserva ↗', 'Booking ↗'], ['ticketUrl', 'Boletos ↗', 'Tickets ↗']]) {
+            const href = window.MutantShowTools.publicLink(show[key]);
+            if (!href) continue;
+            const link = document.createElement('a'); link.className = 'tour-extra-link'; link.dataset.es = es; link.dataset.en = en;
+            link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = document.documentElement.lang === 'en' ? en : es;
+            actions.append(link);
+          }
+          article.append(time, venue, city, actions); container.append(article);
         }
       }
     }
@@ -111,6 +119,7 @@ window.mutantContentReady = (async () => {
       if (content.showsEnabled) document.querySelectorAll('.tour-date time').forEach(time => {
         time.textContent = new Intl.DateTimeFormat(language === 'en' ? 'en-US' : 'es-MX', {day:'2-digit',month:'short'}).format(new Date(time.dateTime + 'T12:00:00')).toUpperCase();
       });
+      document.querySelectorAll('.tour-extra-link').forEach(link => { link.textContent = link.dataset[language]; });
     };
   } catch (error) { console.warn('Contenido del panel no disponible; se conserva la página.', error.name); }
 })();

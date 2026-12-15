@@ -219,7 +219,7 @@ async function refreshPreviewDraft() {
           const venue = doc.createElement('strong'); venue.textContent = show.venue;
           const city = doc.createElement('span'); city.textContent = show.city;
           const actions = doc.createElement('div'); actions.className = 'tour-actions';
-          const map = doc.createElement('a'); map.className = 'tour-map'; map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(show.venue + ', ' + show.city); map.textContent = language === 'en' ? 'Open map ↗' : 'Abrir mapa ↗'; map.target = '_blank'; map.rel = 'noopener noreferrer';
+          const map = doc.createElement('a'); map.className = 'tour-map'; map.href = previewShowLink(show.mapUrl) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(show.venue + ', ' + show.city); map.textContent = language === 'en' ? 'Open map ↗' : 'Abrir mapa ↗'; map.target = '_blank'; map.rel = 'noopener noreferrer';
           const contact = doc.createElement('a'); contact.className = 'tour-contact-link'; contact.href = 'https://www.instagram.com/mutantbeans/'; contact.textContent = language === 'en' ? 'Contact ↗' : 'Contactar ↗'; contact.target = '_blank'; contact.rel = 'noopener noreferrer';
           const mapLabel = content.fields.find(field => field.id === 'tour-map-label');
           const contactLabel = content.fields.find(field => field.id === 'tour-contact-label');
@@ -228,7 +228,13 @@ async function refreshPreviewDraft() {
             contact.textContent = contactLabel[language];
             contact.href = contactLabel.value;
           }
-          actions.append(map, contact); article.append(time, venue, city, actions); showsList.append(article);
+          actions.append(map, contact);
+          for (const [key, es, en] of [['bookingUrl', 'Reserva ↗', 'Booking ↗'], ['ticketUrl', 'Boletos ↗', 'Tickets ↗']]) {
+            const href = previewShowLink(show[key]);
+            if (!href) continue;
+            const link = doc.createElement('a'); link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = language === 'en' ? en : es; actions.append(link);
+          }
+          article.append(time, venue, city, actions); showsList.append(article);
         }
       }
     }
@@ -316,11 +322,17 @@ async function optimizeImageUpload(file) {
 }
 function label(text, input) { const element = document.createElement('label'); element.append(text, input); return element; }
 function input(type, value = '') { const element = document.createElement('input'); element.type = type; element.value = value; return element; }
+function previewShowLink(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && !/^(localhost|127\.|\[::1\])/.test(url.hostname) ? url.href : '';
+  } catch { return ''; }
+}
 function showRow(show = { date: '', venue: '', city: '' }) {
   const row = document.createElement('div'); row.className = 'show-row';
-  for (const [name, title, type] of [['date','Fecha','date'],['venue','Lugar','text'],['city','Ciudad','text'],['ticketUrl','Boletos · enlace oficial (opcional)','url']]) {
-    const field = input(type, show[name]); field.dataset.showField = name; field.required = name !== 'ticketUrl';
-    if (name === 'ticketUrl') { field.placeholder = 'https://…'; field.maxLength = 2048; field.pattern = 'https://.+'; }
+  for (const [name, title, type] of [['date','Fecha','date'],['venue','Lugar','text'],['city','Ciudad','text'],['mapUrl','Mapa · enlace específico (opcional)','url'],['bookingUrl','Reserva · enlace oficial (opcional)','url'],['ticketUrl','Boletos · enlace oficial (opcional)','url']]) {
+    const field = input(type, show[name]); field.dataset.showField = name; field.required = type !== 'url';
+    if (type === 'url') { field.placeholder = name === 'mapUrl' ? 'Automático si se deja vacío' : 'https://…'; field.maxLength = 2048; field.pattern = 'https://.+'; }
     field.addEventListener('input', () => {
       const useShows = document.querySelector('#shows-enabled');
       useShows.checked = true;
@@ -328,7 +340,7 @@ function showRow(show = { date: '', venue: '', city: '' }) {
       refreshPreviewDraft();
     });
     const wrapper = label(title, field);
-    if (name === 'ticketUrl') wrapper.classList.add('show-ticket-field');
+    if (type === 'url') wrapper.classList.add('show-ticket-field');
     row.append(wrapper);
   }
   const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = 'Quitar'; remove.onclick = () => {

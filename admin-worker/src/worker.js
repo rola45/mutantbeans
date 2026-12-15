@@ -73,10 +73,10 @@ function validateContent(data, schema) {
   for (const show of data.shows) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(show.date) || new Date(show.date + 'T12:00:00Z').toISOString().slice(0, 10) !== show.date) throw new Error('Fecha inválida.');
     for (const name of ['venue', 'city']) if (typeof show[name] !== 'string' || !show[name].trim() || show[name].length > 150) throw new Error('Completa lugar y ciudad.');
-    if (show.ticketUrl !== undefined && show.ticketUrl !== '') {
+    for (const key of ['mapUrl', 'bookingUrl', 'ticketUrl']) if (show[key] !== undefined && show[key] !== '') {
       let ticket;
-      try { ticket = new URL(show.ticketUrl); } catch { throw new Error('El enlace de boletos debe ser una URL HTTPS válida.'); }
-      if (typeof show.ticketUrl !== 'string' || show.ticketUrl.length > 2048 || ticket.protocol !== 'https:' || ticket.username || ticket.password || /^(localhost|127\.|\[::1\])/.test(ticket.hostname)) throw new Error('El enlace de boletos debe ser público y usar HTTPS.');
+      try { ticket = new URL(show[key]); } catch { throw new Error('El enlace del show debe ser una URL HTTPS válida.'); }
+      if (typeof show[key] !== 'string' || show[key].length > 2048 || ticket.protocol !== 'https:' || ticket.username || ticket.password || /^(localhost|127\.|\[::1\])/.test(ticket.hostname)) throw new Error('El enlace del show debe ser público y usar HTTPS.');
     }
   }
   return { version: 1, fields: data.fields.map(field => ['image', 'link'].includes(field.type)

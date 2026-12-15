@@ -33,6 +33,8 @@
   const calendar = nextActions?.querySelector('[data-show-calendar]');
   const share = nextActions?.querySelector('[data-show-share]');
   const ticket = nextActions?.querySelector('[data-show-ticket]');
+  const booking = nextActions ? document.createElement('a') : null;
+  if (booking) { booking.target = '_blank'; booking.rel = 'noopener noreferrer'; booking.hidden = true; nextActions.append(booking); }
   const status = document.querySelector('[data-home-show-status]');
   let nextShow, lastShowState = '';
   const language = () => document.documentElement.lang.startsWith('es') ? 'es' : 'en';
@@ -56,6 +58,12 @@
       try { const parsed = new URL(nextShow?.ticketUrl); if (parsed.protocol === 'https:' && !parsed.username && !parsed.password && !/^(localhost|127\.|\[::1\])/.test(parsed.hostname)) url = parsed.href; } catch {}
       ticket.hidden = !url;
       if (url) { ticket.href = url; ticket.textContent = spanish ? 'Boletos ↗' : 'Tickets ↗'; }
+    }
+    if (booking) {
+      const url = tools.publicLink(nextShow?.bookingUrl);
+      booking.hidden = !url;
+      if (url) { booking.href = url; booking.textContent = spanish ? 'Reserva ↗' : 'Booking ↗'; }
+      else booking.removeAttribute('href');
     }
     cards.forEach((card, index) => {
       const show = shows[index];

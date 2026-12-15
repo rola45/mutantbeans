@@ -90,5 +90,12 @@
     script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': events });
     return events;
   };
-  window.MutantShowTools = { today, eventUrl, share, downloadCalendar, updateSchema };
+  const publicLink = (value) => {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password && !/^(localhost|127\.|\[::1\])/.test(url.hostname) ? url.href : '';
+    } catch { return ''; }
+  };
+  const mapLink = (show) => publicLink(show.mapUrl) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(show.venue + ', ' + show.city);
+  window.MutantShowTools = { today, eventUrl, share, downloadCalendar, updateSchema, publicLink, mapLink };
 })();
