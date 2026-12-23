@@ -92,3 +92,23 @@ header.wrap.nav{flex-wrap:nowrap}
   .fanzine .front h1.hero-title{width:100%}
   .fanzine .jump{right:4%;bottom:7%}
 }
+
+/* Keep the rotated photo inside its frame in WebKit. */
+.fanzine .cover .gig{min-height:0}
+.fanzine .cover .gig img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:center 40%}
+
+@media (prefers-color-scheme:dark){
+  .fanzine{color-scheme:dark}
+  .fanzine header.nav,.fanzine .cover,.fanzine #warped,.fanzine #historia,.fanzine #archivo{background:#191817;color:#f5eddc}
+  .fanzine .nav :is(a,button):not(.book),.fanzine .cover .origin,
+  .fanzine .festival :is(h2,p,.origin),.fanzine #warped .festival a,
+  .fanzine #historia :is(.kicker,h2,p,strong,a),.fanzine #archivo :is(h2,p){color:#f5eddc}
+  .fanzine .nav .menu-toggle,.fanzine .cover .gig{border-color:#f5eddc}
+  .fanzine .front h1.hero-title,.fanzine .front img.hero-wordmark{filter:none!important}
+  .fanzine .calls a:last-child,.fanzine .jump{background:#f5eddc;color:#111}
+  .fanzine .nav .navlinks a:hover{color:var(--green)!important}
+}
+@media(max-width:650px){
+  .fanzine .cover .gig{height:clamp(36vw,calc(92% - min(50vw,218px) - 160px),60vw)}
+  .fanzine .jump{top:clamp(calc(8% + 36vw),calc(100% - min(50vw,218px) - 160px),calc(8% + 60vw))}
+}
