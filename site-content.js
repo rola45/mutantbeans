@@ -42,6 +42,12 @@ window.mutantContentReady = (async () => {
     const response = await fetch('/data/site-content.json', { cache: 'no-cache', signal: AbortSignal.timeout(3500) });
     if (!response.ok) return;
     const content = await response.json();
+    // Keep arrows entered through the CMS in text presentation on iOS.
+    for (const field of content.fields || []) {
+      for (const key of ['es', 'en']) {
+        if (typeof field[key] === 'string') field[key] = field[key].replace(/([\u2197\u2198])[\uFE0E\uFE0F]?/gu, '$1\uFE0E');
+      }
+    }
     if (content.version !== 1 || !Array.isArray(content.fields)) return;
     window.mutantSiteContent = content;
     const active = content.fields.filter(field => field.enabled && mutantContentSelectors[field.id]);
@@ -81,9 +87,9 @@ window.mutantContentReady = (async () => {
           const actions = document.createElement('div'); actions.className = 'tour-actions';
           const map = document.createElement('a'); map.className = 'tour-map';
           map.href = window.MutantShowTools.mapLink(show);
-          map.textContent = 'Mapa ↗'; map.target = '_blank'; map.rel = 'noopener noreferrer';
+          map.textContent = 'Mapa ↗︎'; map.target = '_blank'; map.rel = 'noopener noreferrer';
           const contact = document.createElement('a'); contact.className = 'tour-contact-link';
-          contact.href = 'https://www.instagram.com/mutantbeans/'; contact.textContent = 'Contactar ↗'; contact.target = '_blank'; contact.rel = 'noopener noreferrer';
+          contact.href = 'https://www.instagram.com/mutantbeans/'; contact.textContent = 'Contactar ↗︎'; contact.target = '_blank'; contact.rel = 'noopener noreferrer';
           const mapLabel = active.find(field => field.id === 'tour-map-label' && field.enabled);
           const contactLabel = active.find(field => field.id === 'tour-contact-label' && field.enabled);
           if (mapLabel) map.textContent = document.documentElement.lang === 'en' ? mapLabel.en : mapLabel.es;
@@ -92,7 +98,7 @@ window.mutantContentReady = (async () => {
             contact.href = contactLabel.value;
           }
           actions.append(map, contact);
-          for (const [key, es, en] of [['bookingUrl', 'Reserva ↗', 'Booking ↗'], ['ticketUrl', 'Boletos ↗', 'Tickets ↗']]) {
+          for (const [key, es, en] of [['bookingUrl', 'Reserva ↗︎', 'Booking ↗︎'], ['ticketUrl', 'Boletos ↗︎', 'Tickets ↗︎']]) {
             const href = window.MutantShowTools.publicLink(show[key]);
             if (!href) continue;
             const link = document.createElement('a'); link.className = 'tour-extra-link'; link.dataset.es = es; link.dataset.en = en;

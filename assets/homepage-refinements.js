@@ -57,12 +57,12 @@
       let url;
       try { const parsed = new URL(nextShow?.ticketUrl); if (parsed.protocol === 'https:' && !parsed.username && !parsed.password && !/^(localhost|127\.|\[::1\])/.test(parsed.hostname)) url = parsed.href; } catch {}
       ticket.hidden = !url;
-      if (url) { ticket.href = url; ticket.textContent = spanish ? 'Boletos ↗' : 'Tickets ↗'; }
+      if (url) { ticket.href = url; ticket.textContent = spanish ? 'Boletos ↗︎' : 'Tickets ↗︎'; }
     }
     if (booking) {
       const url = tools.publicLink(nextShow?.bookingUrl);
       booking.hidden = !url;
-      if (url) { booking.href = url; booking.textContent = spanish ? 'Reserva ↗' : 'Booking ↗'; }
+      if (url) { booking.href = url; booking.textContent = spanish ? 'Reserva ↗︎' : 'Booking ↗︎'; }
       else booking.removeAttribute('href');
     }
     cards.forEach((card, index) => {
@@ -72,7 +72,7 @@
       if (!detail) { detail = document.createElement('a'); detail.className = 'tour-detail'; card.querySelector('.tour-actions')?.append(detail); }
       const canonical = new URL(tools.eventUrl(show, language()));
       detail.href = canonical.pathname + canonical.hash;
-      detail.textContent = spanish ? 'Ver show ↗' : 'Show details ↗';
+      detail.textContent = spanish ? 'Ver show ↗︎' : 'Show details ↗︎';
     });
     const label = document.querySelector('.menu-toggle-label');
     if (label) label.textContent = spanish ? 'Menú' : 'Menu';
