@@ -74,7 +74,7 @@ function installVisualEditTargets() {
   let style = doc.querySelector('#admin-visual-editor-style');
   if (!style) {
     style = doc.createElement('style'); style.id = 'admin-visual-editor-style';
-    style.textContent = '.admin-editable-target{cursor:crosshair!important;outline:2px dashed transparent!important;outline-offset:4px!important;transition:outline-color .15s,box-shadow .15s}.admin-editable-target:hover{outline-color:#67f542!important;box-shadow:0 0 0 4px #67f54255!important}.admin-preview-highlight{outline:4px solid #67f542!important;outline-offset:5px!important;box-shadow:0 0 0 8px #67f54266!important;position:relative!important;z-index:20!important;animation:adminPreviewPulse 1.1s ease-in-out infinite alternate!important}.member-link{pointer-events:none!important}.hero-mascot,.lineup-mascot,.tour-mascot,.music-mascot,.gallery-mascot,.story-mark .module-mascot,.member-photo img{pointer-events:auto!important;cursor:crosshair!important}@keyframes adminPreviewPulse{from{outline-color:#67f542;box-shadow:0 0 0 4px #67f54233}to{outline-color:#efffe9;box-shadow:0 0 0 9px #67f54288}}';
+    style.textContent = '.cover:after,.gig svg,.front{pointer-events:none}.front>* , .gig img,.festival img{pointer-events:auto!important}.tape span{animation-play-state:paused!important}.admin-editable-target{cursor:crosshair!important;outline:2px dashed transparent!important;outline-offset:4px!important;transition:outline-color .15s,box-shadow .15s}.admin-editable-target:hover{outline-color:#67f542!important;box-shadow:0 0 0 4px #67f54255!important}.admin-preview-highlight{outline:4px solid #67f542!important;outline-offset:5px!important;box-shadow:0 0 0 8px #67f54266!important;position:relative!important;z-index:20!important;animation:adminPreviewPulse 1.1s ease-in-out infinite alternate!important}.member-link{pointer-events:none!important}.hero-mascot,.lineup-mascot,.tour-mascot,.music-mascot,.gallery-mascot,.story-mark .module-mascot,.member-photo img{pointer-events:auto!important;cursor:crosshair!important}@keyframes adminPreviewPulse{from{outline-color:#67f542;box-shadow:0 0 0 4px #67f54233}to{outline-color:#efffe9;box-shadow:0 0 0 9px #67f54288}}';
     doc.head.append(style);
   }
   for (const spec of schema.fields.filter(field => !['page-title', 'favicon'].includes(field.id))) {
@@ -154,6 +154,7 @@ function previewAnchorElement(element) {
   return element.matches('a[href]') ? element : element.querySelector('a[href]');
 }
 function previewImageURL(path) {
+  if (path.startsWith('/')) return path;
   if (/^https?:|^blob:/.test(path)) return path;
   return draftImageURLs.get(path) || `https://raw.githubusercontent.com/rola45/mutantbeans/main/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
@@ -166,8 +167,7 @@ async function refreshPreviewDraft() {
     for (const spec of schema.fields) {
       const field = content.fields.find(value => value.id === spec.id);
       if (!field) continue;
-      const element = doc.querySelector(spec.selector);
-      if (!element) continue;
+      for (const element of doc.querySelectorAll(spec.selector)) {
       if (field.type === 'text' || field.type === 'anchor') {
         const original = rememberPreviewOriginal(element, () => element.innerHTML, value => { element.innerHTML = value; });
         if (field.enabled) setPreviewText(element, field[language]);
@@ -200,6 +200,7 @@ async function refreshPreviewDraft() {
         if (field.enabled && link?.classList.contains('gallery-tile')) link.setAttribute('href', `https://mutantbeans.com/${field.value}`);
         else if (link && original.value.href) link.setAttribute('href', original.value.href);
       }
+    }
     }
     const flyer = content.fields.find(field => field.id === 'flyer');
     win.mutantPreviewFlyer = flyer?.enabled ? flyer.value : '';
@@ -497,6 +498,7 @@ function render() {
       if (!galleryRendered) { renderGallery(container); galleryRendered = true; }
       continue;
     }
+    if (/^(hero-(copy|kicker|tag-[1-4])|career-(eyebrow|title|description|stamp))$/.test(spec.id)) continue;
     renderField(spec, ['flyer', 'tour-title'].includes(spec.id) ? tourFields : container);
   }
   document.querySelector('#shows-enabled').checked = content.showsEnabled === true;

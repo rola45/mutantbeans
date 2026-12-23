@@ -65,7 +65,7 @@ function validateContent(data, schema) {
     if (spec.type === 'image') {
       if (typeof field.value !== 'string' || !/^(images|imagenes)\/[\w .()\/-]+\.(png|jpg|jpeg|webp|svg)$/i.test(field.value) || field.value.includes('..')) throw new Error('Ruta de imagen inválida.');
     } else if (spec.type === 'link' || spec.type === 'anchor') {
-      if (typeof field.value !== 'string' || field.value.length > 2048 || !(/^(https:\/\/[^\s]+|#[\w-]+|(?:images|imagenes)\/[\w .()\/-]+\.(?:png|jpg|jpeg|webp|svg))$/i.test(field.value)) || field.value.includes('..')) throw new Error('Enlace inválido. Usa HTTPS, un ancla o un archivo de imagen del sitio.');
+      if (typeof field.value !== 'string' || field.value.length > 2048 || !(field.id === 'email-action' && /^mailto:[^\s?@]+@[^\s?@]+$/.test(field.value)) && !(/^(https:\/\/[^\s]+|#[\w-]+|(?:images|imagenes)\/[\w .()\/-]+\.(?:png|jpg|jpeg|webp|svg))$/i.test(field.value)) || field.value.includes('..')) throw new Error('Enlace inválido. Usa HTTPS, un ancla o un archivo de imagen del sitio.');
       if (spec.type === 'anchor' && (typeof field.es !== 'string' || typeof field.en !== 'string' || Math.max(field.es.length, field.en.length) > 5000)) throw new Error('Texto de enlace inválido.');
     } else if (typeof field.es !== 'string' || typeof field.en !== 'string' || Math.max(field.es.length, field.en.length) > 5000) throw new Error('Texto inválido.');
   }

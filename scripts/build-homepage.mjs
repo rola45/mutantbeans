@@ -31,10 +31,12 @@ for (const [language, output] of [['en', 'index.html'], ['es', 'es/index.html']]
   const links = services.map(([service, href]) =>
     `<a class="button" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${title} · ${service}">${service} ↗</a>`).join('');
   const hero = `<a class="latest-release-jump" href="#latest-release"><span class="latest-release-copy"><span class="eyebrow">${label}</span> <strong>${title}</strong></span> <span class="latest-release-arrow" aria-hidden="true">↓</span></a>`;
-  const music = `<article class="latest-release" id="latest-release" aria-labelledby="latest-release-title"><div><p class="eyebrow">${label} · <time datetime="${release.date}">${date}</time></p><h3 id="latest-release-title">${title}</h3></div><div class="latest-release-links">${links}</div></article>`;
+  const music = `<article class="latest-release" id="latest-release" aria-labelledby="latest-release-title"><div><p class="eyebrow"><span class="release-label">${label}</span> · <time datetime="${release.date}">${date}</time></p><h3 id="latest-release-title">${title}</h3></div><div class="latest-release-links">${links}</div></article>`;
   const html = read('layout.html').replace(/<!-- section:([\w-]+) -->/g,
     (_, name) => read(`${name}.html`).replace(/\n$/, ''))
+    .replace('<!-- release-cover -->', () => release.cover?.startsWith('/images/') ? '<img src="' + escapeHtml(release.cover) + '" width="78" height="78" alt="">' : '')
     .replace('<!-- latest-release:hero -->', () => hero)
+    .replace('<div class="services"></div>', () => '<div class="services">' + links + '</div>')
     .replace('<!-- latest-release:music -->', () => music);
   writeFileSync(new URL(`../${output}`, import.meta.url), html);
 }

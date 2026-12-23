@@ -10,16 +10,16 @@
     },
     {
       "id": "principal",
-      "label": "Imagen de inicio",
+      "label": "Historia · mascota en patineta",
       "type": "image",
       "selector": ".hero-art",
       "value": "images/optimized/principal.webp"
     },
     {
       "id": "story-mascot",
-      "label": "Mascota de historia",
+      "label": "Warped Tour · insignia",
       "type": "image",
-      "selector": ".story-mark .module-mascot",
+      "selector": ".festival .module-mascot",
       "value": "images/optimized/poutine-freddy.webp"
     },
     {
@@ -1199,6 +1199,215 @@
       "selector": ".release:nth-child(8) .release-num",
       "es": "09",
       "en": "09"
+    },
+    {
+      "id": "cover-photo",
+      "label": "Inicio · foto de concierto",
+      "selector": ".gig img",
+      "type": "image",
+      "value": "images/longbeach-live.webp"
+    },
+    {
+      "id": "cover-origin",
+      "label": "Inicio · origen",
+      "selector": ".front .origin",
+      "type": "text",
+      "es": "ENSENADA, MX / EST. 2014",
+      "en": "ENSENADA, MX / EST. 2014"
+    },
+    {
+      "id": "cover-play",
+      "label": "Inicio · escuchar",
+      "selector": ".calls a:first-child",
+      "type": "anchor",
+      "es": "Escuchar",
+      "en": "Listen now",
+      "value": "#latest-release"
+    },
+    {
+      "id": "cover-tour",
+      "label": "Inicio · fechas",
+      "selector": ".calls a:last-child",
+      "type": "anchor",
+      "es": "Fechas ↓",
+      "en": "Tour dates ↓",
+      "value": "#fechas"
+    },
+    {
+      "id": "cover-stamp",
+      "label": "Inicio · sello del festival",
+      "selector": ".jump",
+      "type": "anchor",
+      "es": "★ WARPED TOUR ’26 ↘",
+      "en": "★ WARPED TOUR ’26 ↘",
+      "value": "#warped"
+    },
+    {
+      "id": "nav-warped",
+      "label": "Menú · festival",
+      "selector": ".navlinks a:nth-child(7)",
+      "type": "anchor",
+      "es": "Warped Tour",
+      "en": "Warped Tour",
+      "value": "#warped"
+    },
+    {
+      "id": "nav-booking",
+      "label": "Menú · booking",
+      "selector": ".book",
+      "type": "anchor",
+      "es": "Booking ↗",
+      "en": "Booking ↗",
+      "value": "https://mutantbeans.com/press/"
+    },
+    {
+      "id": "ticker",
+      "label": "Inicio · cinta animada",
+      "selector": ".tape span",
+      "type": "text",
+      "es": "FUNK THE SYSTEM ✳ FEEL MUTANT ✳ STREET FUNK HARDCORE ✳",
+      "en": "FUNK THE SYSTEM ✳ FEEL MUTANT ✳ STREET FUNK HARDCORE ✳"
+    },
+    {
+      "id": "single-cover",
+      "label": "Lanzamiento · portada",
+      "selector": ".record > img",
+      "type": "image",
+      "value": "images/krusty.jpg"
+    },
+    {
+      "id": "single-label",
+      "label": "Lanzamiento · etiqueta",
+      "selector": ".record .eyebrow, .latest-release .release-label",
+      "type": "text",
+      "es": "Último lanzamiento",
+      "en": "Latest release"
+    },
+    {
+      "id": "single-name",
+      "label": "Lanzamiento · título",
+      "selector": ".latest-release-copy strong, #latest-release-title",
+      "type": "text",
+      "es": "Krusty Krap",
+      "en": "Krusty Krap"
+    },
+    {
+      "id": "single-date",
+      "label": "Lanzamiento · fecha",
+      "selector": ".latest-release time",
+      "type": "text",
+      "es": "8 de noviembre de 2026",
+      "en": "November 8, 2026"
+    },
+    {
+      "id": "single-spotify",
+      "label": "Lanzamiento · Spotify",
+      "selector": ".services a:nth-child(1), .latest-release-links a:nth-child(1)",
+      "type": "anchor",
+      "es": "Spotify ↗",
+      "en": "Spotify ↗",
+      "value": "https://open.spotify.com/album/3cxndqFIVN5TblsbP8Fil0"
+    },
+    {
+      "id": "single-appleMusic",
+      "label": "Lanzamiento · Apple Music",
+      "selector": ".services a:nth-child(2), .latest-release-links a:nth-child(2)",
+      "type": "anchor",
+      "es": "Apple Music ↗",
+      "en": "Apple Music ↗",
+      "value": "https://music.apple.com/us/album/krusty-krap-single/6831817732"
+    },
+    {
+      "id": "festival-photo",
+      "label": "Warped Tour · foto",
+      "selector": ".festival figure img:first-child",
+      "type": "image",
+      "value": "images/optimized/rear-stage-mascot.webp"
+    },
+    {
+      "id": "festival-place",
+      "label": "Warped Tour · ciudad y fecha",
+      "selector": ".festival .origin",
+      "type": "text",
+      "es": "LONG BEACH, CA / JULIO 2026",
+      "en": "LONG BEACH, CA / JULY 2026"
+    },
+    {
+      "id": "festival-title",
+      "label": "Warped Tour · título",
+      "selector": ".festival h2",
+      "type": "text",
+      "es": "Vans\nWarped Tour",
+      "en": "Vans\nWarped Tour"
+    },
+    {
+      "id": "festival-contest",
+      "label": "Warped Tour · concurso",
+      "selector": ".festival h3",
+      "type": "text",
+      "es": "Ernie Ball Battle of the Bands",
+      "en": "Ernie Ball Battle of the Bands"
+    },
+    {
+      "id": "festival-text-1",
+      "label": "Warped Tour · párrafo 1",
+      "selector": ".festival p:nth-of-type(1)",
+      "type": "text",
+      "es": "Mutant Beans entró a la competencia sin imaginar lo que le esperaba. La victoria en la Battle of the Bands llevó a la banda al escenario principal de Long Beach.",
+      "en": "Mutant Beans entered the competition with no idea what lay ahead. Winning the Battle of the Bands earned them a spot on the main stage in Long Beach."
+    },
+    {
+      "id": "festival-text-2",
+      "label": "Warped Tour · párrafo 2",
+      "selector": ".festival p:nth-of-type(2)",
+      "type": "text",
+      "es": "Ese julio, Kbto, Irving, Sater y Silver cruzaron la frontera con el sonido de Ensenada. Entre funk, skate punk y letras de protesta, llevaron al Warped Tour la voz del noroeste de México.",
+      "en": "That July, Kbto, Irving, Sater and Silver took the sound of Ensenada across the border, bringing funk, skate punk and a voice for northwest Mexico to Warped Tour."
+    },
+    {
+      "id": "festival-interview",
+      "label": "Warped Tour · entrevista",
+      "selector": ".festival a:last-child",
+      "type": "anchor",
+      "es": "Entrevista con Kbto ↗",
+      "en": "Interview with Kbto ↗",
+      "value": "https://revistaespejo.com/2026/08/09/mutant-beans-pone-a-sinaloa-en-el-escenario-principal-del-vans-warped-tour-2026-en-california/"
+    },
+    {
+      "id": "tour-all",
+      "label": "Fechas · calendario completo",
+      "selector": ".tour-all",
+      "type": "anchor",
+      "es": "Ver todas las fechas ↗",
+      "en": "See all dates ↗",
+      "value": "https://mutantbeans.com/shows/"
+    },
+    {
+      "id": "story-full",
+      "label": "Historia · página completa",
+      "selector": ".story-route-link > a",
+      "type": "anchor",
+      "es": "Leer la historia completa ↗",
+      "en": "Read the full story ↗",
+      "value": "https://mutantbeans.com/story/"
+    },
+    {
+      "id": "press-action",
+      "label": "Historia · prensa",
+      "selector": ".hero-press",
+      "type": "anchor",
+      "es": "EPK / PRENSA ↗",
+      "en": "EPK / BOOKING ↗",
+      "value": "https://mutantbeans.com/press/"
+    },
+    {
+      "id": "email-action",
+      "label": "Historia · booking",
+      "selector": ".booking-email",
+      "type": "anchor",
+      "es": "Correo de booking ↗",
+      "en": "Booking email ↗",
+      "value": "mailto:losmutantbeans@gmail.com"
     }
   ],
   "shows": [
