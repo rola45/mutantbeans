@@ -1205,7 +1205,7 @@
       "label": "Inicio · foto de concierto",
       "selector": ".gig img",
       "type": "image",
-      "value": "images/longbeach-live.webp"
+      "value": "images/optimized/beach-stage-mascot-v2.webp"
     },
     {
       "id": "cover-origin",

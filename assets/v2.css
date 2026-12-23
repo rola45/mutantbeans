@@ -59,3 +59,36 @@ header.wrap.nav{flex-wrap:nowrap}
 @media(max-width:650px){#fechas .tour-date{grid-template-columns:78px 1fr}.festival figure img.module-mascot{max-height:none}}
 #warped .festival a{background:none;padding:0;border:none;color:#111}
 .nav .language-toggle,.nav .navlinks a{border-color:transparent!important}
+
+/* Fanzine */
+.gig svg{display:none}.cover .gig{inset:0;transform:none;width:100%;mask-image:none}.gig img{width:100%;height:100%;object-fit:cover}.cover .front{position:relative;z-index:1}.cover .jump{z-index:2}.festival h2{color:var(--ink)}
+.fanzine{--green:#ff5624}
+.fanzine .cover,.fanzine #warped,.fanzine header.nav{background:#f5eddc}
+.fanzine .nav :is(a,button):not(.book),.fanzine .cover .origin{color:#111}
+.fanzine .cover .gig{inset:12% -3% auto auto;width:60%;height:auto;aspect-ratio:2.76;overflow:hidden;transform:rotate(5deg);border:7px solid black;box-shadow:13px 16px var(--green)}
+.fanzine .gig img{height:auto;filter:grayscale(1) contrast(1.3)}
+.fanzine .cover:after{background:none}
+.fanzine .front img{filter:brightness(0);transform:rotate(-10deg)}
+.fanzine .calls a:last-child,.fanzine .jump{background:#111;color:white}
+.fanzine .jump{font-size:3.8vw;bottom:10%;right:10%;transform:rotate(-4deg)}
+.fanzine .festival figure{box-shadow:14px 14px var(--green)}
+.fanzine .tape{transform:skewY(-1deg)}
+@media(max-width:900px){.fanzine .nav .navlinks a{color:white!important}}
+@media(max-width:650px){
+.cover .front{width:100%;min-width:0;justify-items:center;margin:auto auto 25px}
+.fanzine .cover .gig{width:104%;top:8%;right:-2%}
+.fanzine .jump{bottom:auto;top:35%;font-size:16px;left:auto;right:5%}
+.fanzine .front h1{width:66vw}
+}
+.fanzine .front h1.hero-title{filter:brightness(0)!important}
+.fanzine .cover .gig{aspect-ratio:2.88}
+@media(max-width:650px){
+  .fanzine .cover{min-height:calc(52vw + 348px)}
+  .fanzine .jump{top:calc(38vw + 56px)}
+  .fanzine .front h1.hero-title{width:min(66vw,290px)}
+}
+@media(min-width:651px) and (max-width:900px){
+  .fanzine .cover .front{min-width:0;width:39vw}
+  .fanzine .front h1.hero-title{width:100%}
+  .fanzine .jump{right:4%;bottom:7%}
+}
