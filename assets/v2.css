@@ -188,3 +188,5 @@ body:has(#photo-preview[open]){overflow:hidden}
 /* Keep the eight-spoke separator monochrome on platforms with emoji fonts. */
 @font-face{font-family:MBSeparator;src:url("./mb-separator.otf") format("opentype");unicode-range:U+2733;font-display:swap}
 .fanzine .tape span{font-family:MBSeparator,Anton,sans-serif;font-variant-emoji:text}
+
+.fanzine .cover .gig img[src$="/longbeach-live.webp"]{object-position:50% 53%;filter:grayscale(1) contrast(1.04)}
