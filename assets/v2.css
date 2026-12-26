@@ -184,3 +184,7 @@ body:has(#photo-preview[open]){overflow:hidden}
   .photo-preview img{max-height:calc(100dvh - 170px)}
   .photo-preview .preview-close{top:max(10px,env(safe-area-inset-top));right:12px;min-width:44px;min-height:44px}
 }
+
+/* Keep the eight-spoke separator monochrome on platforms with emoji fonts. */
+@font-face{font-family:MBSeparator;src:url("./mb-separator.otf") format("opentype");unicode-range:U+2733;font-display:swap}
+.fanzine .tape span{font-family:MBSeparator,Anton,sans-serif;font-variant-emoji:text}
